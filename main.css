@@ -1,0 +1,69 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: darkolivegreen;
+  font-family: 'Arial';
+  font-weight: bold;
+}
+
+main {
+  height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+section {
+  display: grid;
+  padding: 10px;
+  justify-content: center;
+}
+
+div {
+  border: solid black;
+  outline: solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.bomb::before {
+  content: '';
+  background-image: url('img/bomb.webp');
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 100%;
+}
+
+div::after {
+  content: '';
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: cadetblue;
+  opacity: 1;
+}
+
+.flagged::after {
+  background-image: url('img/flag.png');
+  background-size: 70%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.revealed::after {
+  display: none;
+}
